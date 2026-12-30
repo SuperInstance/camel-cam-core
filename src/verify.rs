@@ -493,8 +493,13 @@ fn verify_with_digest(pair: &Pair, limits: &Limits, digest: Option<[u8; 32]>) ->
         let stock_edge_bboxes: Vec<Bbox> = (0..pair.stock.len())
             .map(|i| seg_bbox(pair.stock[i], pair.stock[(i + 1) % pair.stock.len()]))
             .collect();
-        // Overflow in the convexity test fails closed to the slow path.
-        let stock_convex = ring_is_convex(&pair.stock).unwrap_or(false);
+        // The convex containment fast path is only sound for a SIMPLE stock:
+        // consistent turn signs do not imply half-plane containment when the
+        // outline self-intersects (a pentagram-ordered ring has all-consistent
+        // signs but its interior is not an intersection of half-planes). Any
+        // error fails closed to the slow path.
+        let stock_convex = polygon_is_simple(&pair.stock).unwrap_or(false)
+            && ring_is_convex(&pair.stock).unwrap_or(false);
         for (i, m) in pair.moves.iter().enumerate() {
             if m.kind != MoveKind::Cut {
                 continue;
