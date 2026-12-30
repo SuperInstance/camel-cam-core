@@ -20,10 +20,11 @@ D1 MVP of the Camel research line (see the repository's research notes when they
 normative source is `camel/cam-pair@0`, SPEC.md). No live CAM engine integration; this verifies
 pairs, it does not generate toolpaths. G-code/CL importer: not in scope (prompt P4+).
 
-## Demand statement
+## Scope
 
-No known external users. Published to make the schema + verifier a citable, consumable artifact
-for the constraint/CAM gap this line targets.
+The `camel/cam-pair@0` schema and verifier are published as a citable, consumable interface:
+a pair either verifies against a content digest or fails with named, ordered codes. This crate
+verifies pairs; it does not generate toolpaths. G-code/CL import is out of scope.
 
 ## License
 
